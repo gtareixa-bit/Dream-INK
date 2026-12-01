@@ -11,6 +11,7 @@ studio-fribourg/
 │  ├─ posts/{fr,de,es,pt,en}       feed 1080×1440: carrusel de 7 (c1…c7) + post-swap + post-merci
 │  ├─ profile-grid/{fr,de,es,pt,en}/  6 recortes 1080×1440 (3:4) + _vista-previa.jpg por idioma
 │  └─ _src/                    build.py + render.js (regenerar/editar textos)
+├─ social/team/   plantillas con fotos reales del equipo (5 idiomas): ver social/team/README.md
 └─ docs/  plan-transicion.md (calendario D-14→D+30, SEO de 5 años, plantillas) · captions.md · estrategia-perfil.md (panel 3×2, bio, checklist web)
 ```
 Paleta: negro `#07090b` · oro `#f5e1ae → #d4a95a → #9c6e2e` · acento turquesa `#2fd9c4` (solo detalles).
