@@ -101,6 +101,13 @@ main{position:relative;z-index:2;max-width:1320px;margin:0 auto}
 .huge em{font-style:normal;color:var(--gold)}
 footer{padding:28px 0 calc(40px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:grid;gap:10px}
 footer p{margin:0;font:11px/1.6 var(--sans);letter-spacing:.04em;color:#7d7461;max-width:70ch}
+/* obra */
+.obra-rail{display:flex;gap:clamp(14px,2vw,28px);overflow-x:auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;padding-bottom:18px;margin-right:calc(-1 * max(16px,4vw));padding-right:max(16px,4vw);scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.obra-rail figure{margin:0;flex:0 0 clamp(190px,26vw,320px);scroll-snap-align:start}
+.obra-rail img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:#1b1612;filter:saturate(.88) contrast(.98)}
+.obra-rail figcaption{margin-top:14px;display:grid;gap:4px}
+.obra-rail figcaption b{font:400 clamp(17px,1.5vw,21px) var(--serif);color:var(--gold2);letter-spacing:.02em}
+.obra-rail figcaption i{font:italic 15px var(--serif);color:var(--muted)}
 html.js .rv{opacity:0;transform:translateY(24px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
 html.js .rv.in{opacity:1;transform:none}
 
@@ -223,8 +230,19 @@ textarea{resize:none;min-height:84px}
     </div>
   </section>
 
+  <section class="ch rv" id="c3b">
+    <div class="lab"><b>IV</b><span class="sans">La obra</span></div>
+    <div class="obra-rail" tabindex="0" aria-label="Galería de obra de los maestros">
+        <figure><img src="img/obra-1.webp" alt="Tatuaje de Vicente Cremades: Realismo · estatuas clásicas" width="1000" height="1333" loading="lazy" decoding="async"><figcaption><b>Vicente Cremades</b><i>Realismo · estatuas clásicas</i></figcaption></figure>
+        <figure><img src="img/obra-2.webp" alt="Tatuaje de Oscar Capelas: Realismo · rostros mitológicos" width="1000" height="1333" loading="lazy" decoding="async"><figcaption><b>Oscar Capelas</b><i>Realismo · rostros mitológicos</i></figcaption></figure>
+        <figure><img src="img/obra-3.webp" alt="Tatuaje de Vicente Cremades: Realismo · Valencia" width="1000" height="1333" loading="lazy" decoding="async"><figcaption><b>Vicente Cremades</b><i>Realismo · Valencia</i></figcaption></figure>
+        <figure><img src="img/obra-4.webp" alt="Tatuaje de Oscar Capelas: Black y grey · cosmos" width="1000" height="1333" loading="lazy" decoding="async"><figcaption><b>Oscar Capelas</b><i>Black &amp; grey · cosmos</i></figcaption></figure>
+        <figure><img src="img/obra-5.webp" alt="Tatuaje de Nacho Romeu: Retrato" width="1000" height="1333" loading="lazy" decoding="async"><figcaption><b>Nacho Romeu</b><i>Retrato</i></figcaption></figure>
+    </div>
+  </section>
+
   <section class="ch rv" id="c4">
-    <div class="lab"><b>IV</b><span class="sans">Dos sedes</span></div>
+    <div class="lab"><b>V</b><span class="sans">Dos sedes</span></div>
     <div class="sedes">
       <div class="sede"><h3>Valencia</h3><span class="sans">39°28′ N · 0°23′ W</span><p>Sedación médica y atelier.</p></div>
       <div class="sede"><h3>Friburgo</h3><span class="sans">46°48′ N · 7°10′ E</span><p>Atelier, sin sedación. Avenue du Midi 11, 1700.</p></div>
