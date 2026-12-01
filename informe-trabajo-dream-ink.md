@@ -36,3 +36,14 @@ Presupuesto = horas × tarifa (€/h) + extras (licencias/fuentes, hosting, domi
 
 ## 4. Limitación
 El repo **no contiene historial de "Buda"** (solo aparece como texto en un base64). El trabajo previo al 09/10/2026 no figura aquí; añadir fechas/entregables de Buda para completar.
+
+## 5. Honorarios (perfil junior, 35 €/h, sin IVA)
+
+| Escenario | Horas | Base | IVA 21 % | Total |
+|---|---|---|---|---|
+| Mínimo | 74 | 2.590 € | 543,90 € | 3.133,90 € |
+| **Recomendado (precio cerrado)** | 96 | **3.400 €** | 714 € | **4.114 €** |
+| Máximo | 119 | 4.165 € | 874,65 € | 5.039,65 € |
+
+- Si aplica retención IRPF 15 % sobre 3.400 €: −510 €.
+- Extras aparte: revisiones adicionales 35 €/h, fotos/vídeo de artistas, dominio y hosting.
