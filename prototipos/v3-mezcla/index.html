@@ -24,8 +24,8 @@ html.nogl #gl{display:none}
 .ghost{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;mix-blend-mode:screen;opacity:var(--go,1);
   -webkit-mask-image:radial-gradient(circle calc(30vmax) at var(--mx,50%) var(--my,45%),#000 0,rgba(0,0,0,.55) 45%,rgba(0,0,0,.13) 100%);
   mask-image:radial-gradient(circle calc(30vmax) at var(--mx,50%) var(--my,45%),#000 0,rgba(0,0,0,.55) 45%,rgba(0,0,0,.13) 100%)}
-.ghost img{position:absolute;left:50%;top:50%;width:max(100vw,178vh);height:auto;aspect-ratio:1536/864;transform:translate(-50%,-50%);filter:sepia(.15) saturate(.85) contrast(1) brightness(.62);opacity:.9}
-@media(max-aspect-ratio:1/1){.ghost img{width:235vw}}
+.ghost img{position:absolute;left:50%;top:50%;width:max(100vw,178vh);height:auto;aspect-ratio:1536/864;transform:translate(-50%,-50%);filter:sepia(.15) saturate(.85) contrast(1) brightness(.68);opacity:.9}
+@media(max-aspect-ratio:1/1){.ghost img{width:178vh;transform:translate(calc(-50% - 13vh),-50%)}}
 .grade{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 40%,rgba(10,7,5,.55) 100%),linear-gradient(to top,rgba(10,7,5,.65),transparent 38%)}
 main{position:relative;z-index:2;max-width:1320px;margin:0 auto}
 .sans{font-family:var(--sans);font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
@@ -154,7 +154,7 @@ textarea{resize:none;min-height:84px}
 </style>
 
 <canvas id="gl" aria-hidden="true"></canvas>
-<div class="ghost" id="ghost" aria-hidden="true"><img src="img/marfil.webp" alt="" width="1536" height="864"></div>
+<div class="ghost" id="ghost" aria-hidden="true"><img src="img/marfil2.webp" alt="" width="1536" height="864"></div>
 <div class="grade" aria-hidden="true"></div>
 
 <main>
