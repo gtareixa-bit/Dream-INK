@@ -19,16 +19,23 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://dream-ink-ashen.vercel.app/img/og.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500&display=swap">
+<link rel="preload" href="fonts/cormorant-garamond-latin-300-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
 <style>
+/* Fuentes alojadas en el dominio (SIL OFL): Cormorant Garamond + Jost */
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/cormorant-garamond-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300;font-display:swap;src:url(fonts/cormorant-garamond-latin-300-italic.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/jost-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/jost-latin-400-normal.woff2) format('woff2')}
 /* Concepto: "la tinta que sueña". Campo de tinta champán sobre espresso (shader), logo vectorial como foco,
    capítulos editoriales y una única acción: solicitar invitación. Dos efectos firma: tinta + cursor de luz. */
 :root{
   --bg:#120e0b; --ink:#efe6d6; --muted:#a39880; --gold:#d9be86; --gold2:#f1e2bd; --line:rgba(217,190,134,.26);
-  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif; --sans:'Inter',system-ui,sans-serif;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif; --sans:'Jost',system-ui,sans-serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -49,7 +56,7 @@ html.nogl #gl{display:none}
 @media(max-aspect-ratio:1/1){.ghost img{width:178vh;transform:translate(calc(-50% - 13vh),-50%)}}
 .grade{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 40%,rgba(10,7,5,.55) 100%),linear-gradient(to top,rgba(10,7,5,.65),transparent 38%)}
 main{position:relative;z-index:2;max-width:1320px;margin:0 auto}
-.sans{font-family:var(--sans);font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
+.sans{font-family:var(--sans);font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
 
 /* ---------- portada ---------- */
 .cover{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:calc(22px + env(safe-area-inset-top,0px)) 0 calc(28px + env(safe-area-inset-bottom,0px));position:relative;overflow:hidden}
@@ -99,8 +106,8 @@ main{position:relative;z-index:2;max-width:1320px;margin:0 auto}
 .fin{grid-template-columns:1fr;text-align:left}
 .huge{margin:0 0 clamp(28px,5vh,56px);font-weight:300;font-style:italic;font-size:clamp(46px,10vw,152px);line-height:.94;letter-spacing:-.02em}
 .huge em{font-style:normal;color:var(--gold)}
-footer{padding:28px 0 calc(40px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:grid;gap:10px}
-footer p{margin:0;font:11px/1.6 var(--sans);letter-spacing:.04em;color:#7d7461;max-width:70ch}
+footer{padding:28px 0 calc(120px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:grid;gap:10px}
+footer p{margin:0;font:300 12px/1.65 var(--sans);letter-spacing:.04em;color:#a39880;max-width:70ch}
 html.js .rv{opacity:0;transform:translateY(24px);transition:opacity 1.2s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
 html.js .rv.in{opacity:1;transform:none}
 
@@ -119,7 +126,7 @@ html.js .rv.in{opacity:1;transform:none}
 .st.on{display:grid;gap:18px;animation:up 1s cubic-bezier(.2,.7,.2,1) both}
 @keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .q{margin:0;font-weight:300;font-style:italic;font-size:clamp(32px,5.6vw,54px);line-height:1.05}
-.hint{margin:0;font:11.5px/1.55 var(--sans);letter-spacing:.04em;color:var(--muted);min-height:1.4em}
+.hint{margin:0;font:300 12.5px/1.55 var(--sans);letter-spacing:.04em;color:var(--muted);min-height:1.4em}
 .hint.err{color:#e6b9a3}
 .say{margin:0;font-size:22px;font-style:italic;color:var(--ink)}
 input,textarea{font:300 26px var(--serif);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;width:100%;transition:border-color .3s}
@@ -182,7 +189,7 @@ textarea{resize:none;min-height:84px}
   <h1 class="sr">Dream Ink. Atelier de tatuaje bajo sedación en Valencia y Friburgo. Solo con invitación.</h1>
 
   <section class="cover" id="cover">
-    <div class="top"><span class="sans loc"><b>Valencia</b>39°28′ N · 0°23′ W</span><span class="sans mt">Solo con invitación</span><span class="sans loc r"><b>Friburgo</b>46°48′ N · 7°10′ E</span></div>
+    <div class="top"><span class="sans loc"><b>Valencia</b>39°28′ N · 0°23′ W</span><span class="sans mt">Acceso por invitación</span><span class="sans loc r"><b>Friburgo</b>46°48′ N · 7°10′ E</span></div>
     <div class="mid">
       <div class="logo-wrap"><img class="logo" id="logo" src="img/logo.svg" alt="" width="700" height="970"></div>
       <p class="wm" aria-label="Dream Ink"><span style="--k:0">D</span><span style="--k:1">R</span><span style="--k:2">E</span><span style="--k:3">A</span><span style="--k:4">M</span><span style="--k:5;width:.4em"></span><span style="--k:6">I</span><span style="--k:7">N</span><span style="--k:8">K</span></p>
@@ -191,7 +198,7 @@ textarea{resize:none;min-height:84px}
       <p class="headline">Duerme.<br>Despierta con tu<br>piel hecha <em>arte.</em></p>
       <div class="cta-col">
         <button class="cta" data-open><span>Solicitar invitación</span><i></i></button>
-        <span class="sans" style="font-size:9.5px;letter-spacing:.26em">Respondemos en privado por WhatsApp</span>
+        <span class="sans" style="font-size:9.5px;letter-spacing:.26em">Te respondemos en privado, por WhatsApp.</span>
       </div>
     </div>
     <span class="cue" aria-hidden="true"></span>
@@ -233,14 +240,14 @@ textarea{resize:none;min-height:84px}
 
   <section class="ch fin rv" id="c5">
     <div>
-      <p class="huge">Solo con<br><em>invitación.</em></p>
+      <p class="huge">La puerta se abre<br><em>por invitación.</em></p>
       <button class="cta" data-open><span>Solicitar invitación</span><i></i></button>
     </div>
   </section>
 
   <footer>
     <span class="sans">Dream Ink · Atelier de tatuaje · MMXXVI</span>
-    <p>Solo con invitación y cita previa. La sedación solo se realiza en Valencia, como acto médico a cargo de personal clínico autorizado, independiente del estudio de tatuaje. Este prototipo no almacena ni envía datos: la solicitud se envía por WhatsApp solo si tú la envías.</p>
+    <p>Solo con invitación y cita previa. La sedación solo se realiza en Valencia, como acto médico a cargo de personal clínico autorizado, independiente del estudio de tatuaje. No guardamos tus datos: tu solicitud solo se envía si tú la envías por WhatsApp.</p>
   </footer>
 </main>
 
@@ -250,7 +257,7 @@ textarea{resize:none;min-height:84px}
   <div id="bar"></div>
   <div class="inv-top"><button id="back" aria-label="Volver">‹ Volver</button><button id="close" aria-label="Cerrar">Cerrar</button></div>
   <div class="panel">
-    <div class="st"><p class="q">¿Cómo te llamas?</p><input id="n" autocomplete="given-name" aria-label="Tu nombre"><p class="hint" id="h0">Solo tu nombre de pila.</p><button class="next" data-next="0"><span>Continuar</span><i></i></button></div>
+    <div class="st"><p class="q">¿Cómo debemos llamarte?</p><input id="n" autocomplete="given-name" aria-label="Tu nombre"><p class="hint" id="h0">Solo tu nombre de pila.</p><button class="next" data-next="0"><span>Continuar</span><i></i></button></div>
     <div class="st"><p class="q">¿Dónde podemos escribirte?</p><input id="c" autocomplete="email" aria-label="WhatsApp o correo"><p class="hint" id="h1">WhatsApp o correo. Responderemos en privado.</p><button class="next" data-next="1"><span>Continuar</span><i></i></button></div>
     <div class="st"><p class="q">¿Dónde quieres vivirlo?</p><div class="picks">
       <button class="pick" data-sede="Valencia"><strong>Valencia</strong><span>Sedación médica y atelier</span></button>
@@ -262,7 +269,7 @@ textarea{resize:none;min-height:84px}
       <button class="pick" data-m="Vicente Cremades"><strong>Vicente Cremades</strong><span>Realismo, black &amp; grey y anime</span></button></div></div>
     <div class="st"><p class="q">¿Qué quieres llevar contigo?</p><textarea id="i" aria-label="Tu idea"></textarea><p class="hint">Un símbolo, una historia, una zona del cuerpo. Puede ser vago.</p><button class="next" data-next="4"><span>Continuar</span><i></i></button></div>
     <div class="st"><p class="say">Te acompañaremos del primer boceto al despertar.</p><p class="hint" id="hSed">La sedación se realiza en Valencia y es un acto médico a cargo de personal clínico autorizado, independiente del estudio. Antes de nada, una valoración de salud.</p><button class="next" data-next="5"><span>Solicitar invitación</span><i></i></button></div>
-    <div class="st"><p class="q" id="fin">Tu invitación está lista.</p><p class="say">Un último gesto: envíala por WhatsApp.</p><p class="hint">Se abrirá WhatsApp con tu mensaje ya escrito. La solicitud no llega hasta que pulses enviar allí.</p><a class="wa" id="waSend" href="https://wa.me/41768022978" target="_blank" rel="noopener">Enviar por WhatsApp</a><p class="hint">+41 76 802 29 78 · Friburgo, Avenue du Midi 11, 1700</p></div>
+    <div class="st"><p class="q" id="fin">Tu invitación ha sido preparada.</p><p class="say">Un último gesto: envíala por WhatsApp.</p><p class="hint">Se abrirá WhatsApp con tu mensaje ya escrito. La solicitud no llega hasta que pulses enviar allí.</p><a class="wa" id="waSend" href="https://wa.me/41768022978" target="_blank" rel="noopener">Enviar por WhatsApp</a><p class="hint">+41 76 802 29 78 · Friburgo, Avenue du Midi 11, 1700</p></div>
   </div>
 </section>
 
@@ -377,7 +384,7 @@ textarea{resize:none;min-height:84px}
   function say(t,cls){dtxt.textContent=t;ring.className='ring'+(cls?' '+cls:'');}
   function endDream(){
     timers.forEach(clearTimeout);timers=[];dream.classList.remove('on');dream.setAttribute('aria-hidden','true');ring.className='ring';dtxt.textContent='';
-    $('fin').textContent='Tu invitación está lista'+(data.n?', '+data.n:'')+'.';
+    $('fin').textContent='Tu invitación ha sido preparada'+(data.n?', '+data.n:'')+'.';
     var msg='Hola, quisiera solicitar una invitación a Dream Ink.\n\nNombre: '+(data.n||'')+'\nContacto: '+(data.c||'')+'\nSede: '+(data.sede||'Sin preferencia')+'\nMaestro: '+(data.master||'Sin preferencia')+(data.i?'\nIdea: '+data.i.slice(0,600):'');
     $('waSend').href='https://wa.me/41768022978?text='+encodeURIComponent(msg);show(6);
   }
