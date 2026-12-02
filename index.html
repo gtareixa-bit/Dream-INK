@@ -70,6 +70,8 @@ main{position:relative;z-index:2;max-width:1320px;margin:0 auto}
 .loc{display:grid;gap:5px}
 .loc b{font:500 13px var(--serif);letter-spacing:.36em;text-transform:uppercase;color:#c9ad74}
 .loc.r{justify-items:end;text-align:right}
+.loc a{color:inherit;text-decoration:none;transition:opacity .25s}
+.loc a:hover{opacity:.65;text-decoration:underline;text-underline-offset:3px}
 .mid{display:grid;justify-items:center;align-content:center;gap:24px;padding-block:18px}
 .logo-wrap{position:relative;perspective:900px;margin-bottom:26px;transform:rotateX(var(--ry,0deg)) rotateY(var(--rx,0deg));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .logo-wrap::before{content:"";position:absolute;inset:-18% -10%;background:radial-gradient(circle,rgba(241,226,189,.20),rgba(217,190,134,.05) 45%,transparent 68%);pointer-events:none}
@@ -195,7 +197,7 @@ textarea{resize:none;min-height:84px}
   <h1 class="sr">Dream Ink. Atelier de tatuaje bajo sedación en Valencia y Friburgo. Solo con invitación.</h1>
 
   <section class="cover" id="cover">
-    <div class="top"><span class="sans loc"><b>Valencia</b>39°28′ N · 0°23′ W</span><span class="sans mt">Acceso por invitación</span><span class="sans loc r"><b>Friburgo</b>46°48′ N · 7°10′ E</span></div>
+    <div class="top"><span class="sans loc"><b>Valencia</b><a href="https://www.google.com/maps?q=39.47,-0.38" target="_blank" rel="noopener">39°28′ N · 0°23′ W</a></span><span class="sans mt">Acceso por invitación</span><span class="sans loc r"><a href="https://budatattoo.ch/" target="_blank" rel="noopener"><b>Friburgo</b></a><a href="https://www.google.com/maps/search/?api=1&query=Avenue+du+Midi+11,+1700+Fribourg,+Suiza" target="_blank" rel="noopener">46°48′ N · 7°10′ E</a></span></div>
     <div class="mid">
       <div class="logo-wrap"><img class="logo" id="logo" src="img/logo.svg" alt="" width="700" height="970"></div>
       <p class="wm" aria-label="Dream Ink"><span style="--k:0">D</span><span style="--k:1">R</span><span style="--k:2">E</span><span style="--k:3">A</span><span style="--k:4">M</span><span style="--k:5;width:.4em"></span><span style="--k:6">I</span><span style="--k:7">N</span><span style="--k:8">K</span></p>
