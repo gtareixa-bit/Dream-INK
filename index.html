@@ -76,6 +76,13 @@ main{position:relative;z-index:2;max-width:1320px;margin:0 auto}
 .logo-wrap{position:relative;perspective:900px;margin-bottom:26px;transform:rotateX(var(--ry,0deg)) rotateY(var(--rx,0deg));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .logo-wrap::before{content:"";position:absolute;inset:-18% -10%;background:radial-gradient(circle,rgba(241,226,189,.20),rgba(217,190,134,.05) 45%,transparent 68%);pointer-events:none}
 .logo{display:block;height:clamp(180px,42vh,420px);width:auto;filter:drop-shadow(0 0 26px rgba(241,226,189,.28));opacity:0;-webkit-box-reflect:below 4px linear-gradient(transparent 70%,rgba(255,255,255,.2));animation:emerge 3s cubic-bezier(.2,.7,.2,1) .5s forwards,breathe 8s ease-in-out 3.5s infinite alternate}
+.sheen{position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:screen;
+  -webkit-mask-image:url(img/logo.svg);mask-image:url(img/logo.svg);
+  -webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;
+  background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.85) 47%,#fffaf0 50%,rgba(255,255,255,.85) 53%,transparent 68%);
+  background-size:280% 280%;background-position:-70% -70%;
+  animation:sheen 9s ease-in-out 4.2s infinite}
+@keyframes sheen{0%,7%{opacity:0;background-position:-90% -90%}9%{opacity:.95}24%{opacity:.95;background-position:140% 140%}27%,100%{opacity:0;background-position:140% 140%}}
 .wm{margin:0;font-weight:500;font-size:clamp(20px,2.5vw,32px);letter-spacing:.56em;margin-right:-.56em;text-transform:uppercase;color:var(--gold2);white-space:nowrap}
 .wm span{display:inline-block;opacity:0;animation:puff 2.6s ease-out both;animation-delay:calc(1.6s + var(--k)*.22s)}
 .bot{display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
@@ -199,7 +206,7 @@ textarea{resize:none;min-height:84px}
   <section class="cover" id="cover">
     <div class="top"><span class="sans loc"><b>Valencia</b><a href="https://www.google.com/maps?q=39.47,-0.38" target="_blank" rel="noopener">39°28′ N · 0°23′ W</a></span><span class="sans mt">Acceso por invitación</span><span class="sans loc r"><a href="https://budatattoo.ch/" target="_blank" rel="noopener"><b>Friburgo</b></a><a href="https://www.google.com/maps/search/?api=1&query=Avenue+du+Midi+11,+1700+Fribourg,+Suiza" target="_blank" rel="noopener">46°48′ N · 7°10′ E</a></span></div>
     <div class="mid">
-      <div class="logo-wrap"><img class="logo" id="logo" src="img/logo.svg" alt="" width="700" height="970"></div>
+      <div class="logo-wrap"><img class="logo" id="logo" src="img/logo.svg" alt="" width="700" height="970"><div class="sheen" aria-hidden="true"></div></div>
       <p class="wm" aria-label="Dream Ink"><span style="--k:0">D</span><span style="--k:1">R</span><span style="--k:2">E</span><span style="--k:3">A</span><span style="--k:4">M</span><span style="--k:5;width:.4em"></span><span style="--k:6">I</span><span style="--k:7">N</span><span style="--k:8">K</span></p>
     </div>
     <div class="bot">
@@ -235,6 +242,8 @@ textarea{resize:none;min-height:84px}
       <button class="mrow" data-open data-master="Nacho Romeu"><strong>Nacho Romeu</strong><span>Retrato · Valencia y Friburgo</span></button>
       <button class="mrow" data-open data-master="Oscar Capelas"><strong>Oscar Capelas</strong><span>Realismo · más de 15 años · bellas artes</span></button>
       <button class="mrow" data-open data-master="Vicente Cremades"><strong>Vicente Cremades</strong><span>Realismo, black &amp; grey y anime · Valencia</span></button>
+      <button class="mrow" data-open data-master="Lucas Villar"><strong>Lucas Villar</strong><span>Retrato y color · fauna y pop art · Friburgo</span></button>
+      <button class="mrow" data-open data-master="Davinia Do Santo"><strong>Davinia Do Santo</strong><span>Color y neotradicional · Friburgo</span></button>
     </div>
   </section>
 
@@ -275,7 +284,10 @@ textarea{resize:none;min-height:84px}
     <div class="st"><p class="q">Elige a quien dará forma a tu piel</p><div class="picks">
       <button class="pick" data-m="Nacho Romeu"><strong>Nacho Romeu</strong><span>Retrato</span></button>
       <button class="pick" data-m="Oscar Capelas"><strong>Oscar Capelas</strong><span>Realismo · bellas artes</span></button>
-      <button class="pick" data-m="Vicente Cremades"><strong>Vicente Cremades</strong><span>Realismo, black &amp; grey y anime</span></button></div></div>
+      <button class="pick" data-m="Vicente Cremades"><strong>Vicente Cremades</strong><span>Realismo, black &amp; grey y anime</span></button>
+      <button class="pick" data-m="Lucas Villar"><strong>Lucas Villar</strong><span>Retrato y color, fauna</span></button>
+      <button class="pick" data-m="Davinia Do Santo"><strong>Davinia Do Santo</strong><span>Color y neotradicional</span></button>
+      <button class="pick" data-m="Aún no lo sé"><strong>Aún no lo sé</strong><span>Os pido consejo</span></button></div></div>
     <div class="st"><p class="q">¿Qué quieres llevar contigo?</p><textarea id="i" aria-label="Tu idea"></textarea><p class="hint">Un símbolo, una historia, una zona del cuerpo. Puede ser vago.</p><button class="next" data-next="4"><span>Continuar</span><i></i></button></div>
     <div class="st"><p class="say">Te acompañaremos del primer boceto al despertar.</p><p class="hint" id="hSed">La sedación se realiza en Valencia y es un acto médico a cargo de personal clínico autorizado, independiente del estudio. Antes de nada, una valoración de salud.</p><button class="next" data-next="5"><span>Solicitar invitación</span><i></i></button></div>
     <div class="st"><p class="q" id="fin">Tu invitación ha sido preparada.</p><p class="say">Un último gesto: envíala por WhatsApp.</p><p class="hint">Se abrirá WhatsApp con tu mensaje ya escrito. La solicitud no llega hasta que pulses enviar allí.</p><a class="wa" id="waSend" href="https://wa.me/41768022978" target="_blank" rel="noopener">Enviar por WhatsApp</a><p class="hint">+41 76 802 29 78 · Friburgo, Avenue du Midi 11, 1700</p></div>

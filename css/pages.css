@@ -32,7 +32,9 @@ main{position:relative;max-width:1320px;margin:0 auto}
 /* cabecera simple de página interior (sin shader ni wordmark animado) */
 .phead{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:calc(22px + env(safe-area-inset-top,0px)) 0 44px;border-bottom:1px solid var(--line)}
 .phead a.home{display:flex;align-items:center;gap:12px;text-decoration:none}
-.phead img{height:38px;width:auto;display:block}
+.phead img{height:38px;width:auto;display:block;filter:drop-shadow(0 0 6px rgba(241,226,189,.25));animation:hglow 7s ease-in-out infinite alternate}
+@keyframes hglow{from{filter:drop-shadow(0 0 4px rgba(241,226,189,.18))}to{filter:drop-shadow(0 0 12px rgba(241,226,189,.4))}}
+@media(prefers-reduced-motion:reduce){.phead img{animation:none}}
 .phead .wm2{font:500 13px var(--serif);letter-spacing:.3em;text-transform:uppercase;color:var(--gold2)}
 .back{font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .3s}
 .back:hover{color:var(--gold2)}
