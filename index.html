@@ -183,10 +183,17 @@ textarea{resize:none;min-height:84px}
   .sedes{grid-template-columns:1fr}
   .bot{flex-direction:column;align-items:flex-start;gap:22px}
   .cta-col{justify-items:start;text-align:left}
-  .logo{height:clamp(150px,30vh,300px)}
+  .logo{height:clamp(130px,24vh,260px)}
+  .logo-wrap{margin-bottom:16px}
+  .mid{gap:16px;padding-block:8px}
+  .wm{font-size:clamp(17px,4.6vw,22px)}
+  .headline{font-size:clamp(28px,8vw,40px)}
   .mrow{grid-template-columns:1fr}.mrow span{text-align:left}
   .top{grid-template-columns:1fr 1fr}.mt{display:none}
   .cue{display:none}
+  /* el busto-fantasma, sin cursor que lo revele, queda fijo y a pantalla completa: lo contenemos para que no ahogue el logo y el titular */
+  .ghost{-webkit-mask-image:radial-gradient(circle 30vmax at var(--mx,50%) var(--my,38%),#000 0,rgba(0,0,0,.55) 42%,rgba(0,0,0,.08) 100%);mask-image:radial-gradient(circle 30vmax at var(--mx,50%) var(--my,38%),#000 0,rgba(0,0,0,.55) 42%,rgba(0,0,0,.08) 100%)}
+  .ghost img{filter:sepia(.12) saturate(.9) contrast(1.02) brightness(.62)}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
