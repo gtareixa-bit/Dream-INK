@@ -297,7 +297,7 @@ textarea{resize:none;min-height:84px}
       <button class="pick" data-m="Aún no lo sé"><strong>Aún no lo sé</strong><span>Os pido consejo</span></button></div></div>
     <div class="st"><p class="q">¿Qué quieres llevar contigo?</p><textarea id="i" aria-label="Tu idea"></textarea><p class="hint">Un símbolo, una historia, una zona del cuerpo. Puede ser vago.</p><button class="next" data-next="4"><span>Continuar</span><i></i></button></div>
     <div class="st"><p class="say">Te acompañaremos del primer boceto al despertar.</p><p class="hint" id="hSed">La sedación se realiza en Valencia y es un acto médico a cargo de personal clínico autorizado, independiente del estudio. Antes de nada, una valoración de salud.</p><button class="next" data-next="5"><span>Solicitar invitación</span><i></i></button></div>
-    <div class="st"><p class="q" id="fin">Tu invitación ha sido preparada.</p><p class="say">Un último gesto: envíala por WhatsApp.</p><p class="hint">Se abrirá WhatsApp con tu mensaje ya escrito. La solicitud no llega hasta que pulses enviar allí.</p><a class="wa" id="waSend" href="https://wa.me/41768022978" target="_blank" rel="noopener">Enviar por WhatsApp</a><p class="hint">+41 76 802 29 78 · Friburgo, Avenue du Midi 11, 1700</p></div>
+    <div class="st"><p class="q" id="fin">Tu invitación ha sido preparada.</p><p class="say">Un último gesto: envíala por WhatsApp.</p><p class="hint">Se abrirá WhatsApp con tu mensaje ya escrito. La solicitud no llega hasta que pulses enviar allí.</p><a class="wa" id="waSend" href="https://wa.me/41768022978" target="_blank" rel="noopener">Enviar por WhatsApp</a><p class="hint" id="waHint">+41 76 802 29 78 · Dream Ink Friburgo</p></div>
   </div>
 </section>
 
@@ -410,11 +410,23 @@ textarea{resize:none;min-height:84px}
 
   var dream=$('dream'),ring=$('ring'),dtxt=$('dtxt'),timers=[];
   function say(t,cls){dtxt.textContent=t;ring.className='ring'+(cls?' '+cls:'');}
+  // Número de WhatsApp de cada maestro. Pendiente: Nacho Romeu, Oscar Capelas, Vicente Cremades, Lucas Villar.
+  // En cuanto tengamos esos números, se añaden aquí con el mismo formato (código de país sin '+', sin espacios).
+  var MASTERS_WA={'Davinia Do Santo':{num:'34674695509',disp:'+34 674 69 55 09'}};
+  var WA_FRIBURGO={num:'41768022978',disp:'+41 76 802 29 78'},WA_VALENCIA=null; // Valencia: pendiente de alta
+  function destWa(){
+    if(data.master&&MASTERS_WA[data.master])return{num:MASTERS_WA[data.master].num,disp:MASTERS_WA[data.master].disp,label:data.master};
+    if(data.sede==='Valencia'&&WA_VALENCIA)return{num:WA_VALENCIA.num,disp:WA_VALENCIA.disp,label:'Dream Ink Valencia'};
+    return{num:WA_FRIBURGO.num,disp:WA_FRIBURGO.disp,label:'Dream Ink Friburgo'};
+  }
   function endDream(){
     timers.forEach(clearTimeout);timers=[];dream.classList.remove('on');dream.setAttribute('aria-hidden','true');ring.className='ring';dtxt.textContent='';
     $('fin').textContent='Tu invitación ha sido preparada'+(data.n?', '+data.n:'')+'.';
     var msg='Hola, quisiera solicitar una invitación a Dream Ink.\n\nNombre: '+(data.n||'')+'\nContacto: '+(data.c||'')+'\nSede: '+(data.sede||'Sin preferencia')+'\nMaestro: '+(data.master||'Sin preferencia')+(data.i?'\nIdea: '+data.i.slice(0,600):'');
-    $('waSend').href='https://wa.me/41768022978?text='+encodeURIComponent(msg);show(6);
+    var dest=destWa();
+    $('waSend').href='https://wa.me/'+dest.num+'?text='+encodeURIComponent(msg);
+    $('waHint').textContent=dest.disp+' · '+dest.label;
+    show(6);
   }
   function startDream(){
     dream.classList.add('on');dream.setAttribute('aria-hidden','false');
