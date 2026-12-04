@@ -23,7 +23,7 @@
 <link rel="preload" href="fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"TattooParlor","name":"Dream Ink Valencia","url":"https://dream-ink-ashen.vercel.app/","image":"https://dream-ink-ashen.vercel.app/img/og.jpg","address":{"@type":"PostalAddress","addressLocality":"Valencia","addressCountry":"ES"},"geo":{"@type":"GeoCoordinates","latitude":39.47,"longitude":-0.38},"description":"Atelier de tatuaje con sedación médica, a cargo de personal clínico independiente. Solo con invitación.","sameAs":["https://wa.me/41768022978"]},
+{"@type":"TattooParlor","name":"Dream Ink Valencia","url":"https://dream-ink-ashen.vercel.app/","image":"https://dream-ink-ashen.vercel.app/img/og.jpg","address":{"@type":"PostalAddress","addressLocality":"Valencia","addressCountry":"ES"},"geo":{"@type":"GeoCoordinates","latitude":39.47,"longitude":-0.38},"description":"Atelier de tatuaje con sedación médica, respaldado por Dream Ink Friburgo y más de 10 años de experiencia. Solo con invitación.","sameAs":["https://wa.me/41768022978"]},
 {"@type":"TattooParlor","name":"Dream Ink Friburgo","url":"https://dream-ink-ashen.vercel.app/","address":{"@type":"PostalAddress","streetAddress":"Avenue du Midi 11","postalCode":"1700","addressLocality":"Fribourg","addressCountry":"CH"},"geo":{"@type":"GeoCoordinates","latitude":46.80,"longitude":7.17},"description":"Atelier de tatuaje, sin sedación. Solo con invitación."}
 ]}
 </script>
@@ -117,7 +117,8 @@ main{position:relative;z-index:2;max-width:1320px;margin:0 auto}
 .sedes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
 .sede h3{margin:0 0 6px;font-weight:300;font-size:clamp(34px,5vw,68px);line-height:1}
 .sede .sans{display:block;margin:12px 0 0}
-.sede p{margin:14px 0 0;color:var(--muted);max-width:30ch}
+.sede .way{display:inline-block;margin:10px 0 0;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;transition:color .3s,border-color .3s}
+.sede .way:hover{color:var(--gold2);border-color:var(--gold)}
 .fin{grid-template-columns:1fr;text-align:left}
 .huge{margin:0 0 clamp(28px,5vh,56px);font-weight:300;font-style:italic;font-size:clamp(46px,10vw,152px);line-height:.94;letter-spacing:-.02em}
 .huge em{font-style:normal;color:var(--gold)}
@@ -234,10 +235,10 @@ textarea{resize:none;min-height:84px}
   <section class="ch rv" id="c2">
     <div class="lab"><b>II</b><span class="sans">El santuario</span></div>
     <div>
-      <p class="big">La sedación solo se realiza en <em>Valencia</em>, como acto médico a cargo de personal clínico autorizado, independiente del estudio.</p>
+      <p class="big">La sedación es un servicio de <em>Dream Ink</em>: nuestro estudio en Friburgo lo avala con más de 10 años de experiencia. Se realiza solo en Valencia, como acto médico a cargo de personal clínico autorizado.</p>
       <div class="facts">
         <p><small>Antes de nada</small>Valoración de salud previa</p>
-        <p><small>Quién la administra</small>Personal clínico independiente</p>
+        <p><small>Quién la administra</small>Personal clínico autorizado</p>
         <p><small>Dónde</small>Solo en Valencia</p>
       </div>
     </div>
@@ -246,19 +247,19 @@ textarea{resize:none;min-height:84px}
   <section class="ch rv" id="c3">
     <div class="lab"><b>III</b><span class="sans">Los maestros</span></div>
     <div>
-      <button class="mrow" data-open data-master="Nacho Romeu"><strong>Nacho Romeu</strong><span>Retrato · Valencia y Friburgo</span></button>
+      <button class="mrow" data-open data-master="Nacho Romeu"><strong>Nacho Romeu</strong><span>Retrato</span></button>
       <button class="mrow" data-open data-master="Oscar Capelas"><strong>Oscar Capelas</strong><span>Realismo · más de 15 años · bellas artes</span></button>
-      <button class="mrow" data-open data-master="Vicente Cremades"><strong>Vicente Cremades</strong><span>Realismo, black &amp; grey y anime · Valencia</span></button>
-      <button class="mrow" data-open data-master="Lucas Villar"><strong>Lucas Villar</strong><span>Retrato y color · fauna y pop art · Friburgo</span></button>
-      <button class="mrow" data-open data-master="Davinia Do Santo"><strong>Davinia Do Santo</strong><span>Color y neotradicional · Friburgo</span></button>
+      <button class="mrow" data-open data-master="Vicente Cremades"><strong>Vicente Cremades</strong><span>Realismo, black &amp; grey y anime</span></button>
+      <button class="mrow" data-open data-master="Lucas Villar"><strong>Lucas Villar</strong><span>Retrato y color · fauna y pop art</span></button>
+      <button class="mrow" data-open data-master="Davinia Do Santo"><strong>Davinia Do Santo</strong><span>Color y neotradicional</span></button>
     </div>
   </section>
 
   <section class="ch rv" id="c4">
     <div class="lab"><b>IV</b><span class="sans">Dos sedes</span></div>
     <div class="sedes">
-      <div class="sede"><h3>Valencia</h3><span class="sans">39°28′ N · 0°23′ W</span><p>Sedación médica y atelier.</p></div>
-      <div class="sede"><h3>Friburgo</h3><span class="sans">46°48′ N · 7°10′ E</span><p>Atelier, sin sedación. Avenue du Midi 11, 1700.</p></div>
+      <div class="sede"><h3>Valencia</h3><span class="sans">39°28′ N · 0°23′ W</span><a class="sans way" href="https://www.google.com/maps?q=39.47,-0.38" target="_blank" rel="noopener">Cómo llegar</a></div>
+      <div class="sede"><h3>Friburgo</h3><span class="sans">46°48′ N · 7°10′ E</span><a class="sans way" href="https://www.google.com/maps/search/?api=1&query=Avenue+du+Midi+11,+1700+Fribourg,+Suiza" target="_blank" rel="noopener">Cómo llegar</a></div>
     </div>
   </section>
 
@@ -272,7 +273,7 @@ textarea{resize:none;min-height:84px}
   <footer>
     <span class="sans">Dream Ink · Atelier de tatuaje · MMXXVI</span>
     <p class="flinks" style="display:flex;gap:22px;flex-wrap:wrap"><a href="proceso.html" style="font:300 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);text-decoration:none">El proceso</a><a href="maestros.html" style="font:300 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);text-decoration:none">Los maestros</a><a href="legal.html" style="font:300 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);text-decoration:none">Aviso legal y privacidad</a></p>
-    <p>Solo con invitación y cita previa. La sedación solo se realiza en Valencia, como acto médico a cargo de personal clínico autorizado, independiente del estudio de tatuaje. No guardamos tus datos: tu solicitud solo se envía si tú la envías por WhatsApp.</p>
+    <p>Solo con invitación y cita previa. La sedación es un servicio de Dream Ink, respaldado por más de 10 años de experiencia de nuestro estudio en Friburgo; se realiza solo en Valencia, como acto médico a cargo de personal clínico autorizado. No guardamos tus datos: tu solicitud solo se envía si tú la envías por WhatsApp.</p>
   </footer>
 </main>
 
@@ -296,7 +297,7 @@ textarea{resize:none;min-height:84px}
       <button class="pick" data-m="Davinia Do Santo"><strong>Davinia Do Santo</strong><span>Color y neotradicional</span></button>
       <button class="pick" data-m="Aún no lo sé"><strong>Aún no lo sé</strong><span>Os pido consejo</span></button></div></div>
     <div class="st"><p class="q">¿Qué quieres llevar contigo?</p><textarea id="i" aria-label="Tu idea"></textarea><p class="hint">Un símbolo, una historia, una zona del cuerpo. Puede ser vago.</p><button class="next" data-next="4"><span>Continuar</span><i></i></button></div>
-    <div class="st"><p class="say">Te acompañaremos del primer boceto al despertar.</p><p class="hint" id="hSed">La sedación se realiza en Valencia y es un acto médico a cargo de personal clínico autorizado, independiente del estudio. Antes de nada, una valoración de salud.</p><button class="next" data-next="5"><span>Solicitar invitación</span><i></i></button></div>
+    <div class="st"><p class="say">Te acompañaremos del primer boceto al despertar.</p><p class="hint" id="hSed">La sedación se realiza en Valencia y es un acto médico a cargo de personal clínico autorizado. Antes de nada, una valoración de salud.</p><button class="next" data-next="5"><span>Solicitar invitación</span><i></i></button></div>
     <div class="st"><p class="q" id="fin">Tu invitación ha sido preparada.</p><p class="say">Un último gesto: envíala por WhatsApp.</p><p class="hint">Se abrirá WhatsApp con tu mensaje ya escrito. La solicitud no llega hasta que pulses enviar allí.</p><a class="wa" id="waSend" href="https://wa.me/41768022978" target="_blank" rel="noopener">Enviar por WhatsApp</a><p class="hint" id="waHint">+41 76 802 29 78 · Dream Ink Friburgo</p></div>
   </div>
 </section>
@@ -387,7 +388,7 @@ textarea{resize:none;min-height:84px}
     cur=i;steps.forEach(function(s,k){s.classList.toggle('on',k===i);});
     bar.style.width=(i/(steps.length-1)*100)+'%';
     $('back').style.visibility=(i>0&&i<6)?'visible':'hidden';
-    if(i===5){$('hSed').textContent=(data.sede==='Friburgo')?'En Friburgo trabajamos sin sedación: la sedación médica solo se realiza en Valencia, a cargo de personal clínico autorizado e independiente del estudio. Si cambias de idea, lo hablamos.':'La sedación se realiza en Valencia y es un acto médico a cargo de personal clínico autorizado, independiente del estudio. Antes de nada, una valoración de salud.';}
+    if(i===5){$('hSed').textContent=(data.sede==='Friburgo')?'En Friburgo trabajamos sin sedación: la sedación médica solo se realiza en Valencia, a cargo de personal clínico autorizado. Si cambias de idea, lo hablamos.':'La sedación se realiza en Valencia y es un acto médico a cargo de personal clínico autorizado. Antes de nada, una valoración de salud.';}
     steps[i].querySelectorAll('.pick').forEach(function(b){var v=b.getAttribute('data-m');if(v)b.setAttribute('aria-pressed',String(v===data.master));});
     var f=steps[i].querySelector('input,textarea');if(f)setTimeout(function(){try{f.focus({preventScroll:true});}catch(e){}},700);
   }
