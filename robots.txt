@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /legal.html
 
 Sitemap: https://dream-ink-ashen.vercel.app/sitemap.xml
