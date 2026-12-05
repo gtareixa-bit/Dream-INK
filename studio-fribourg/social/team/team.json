@@ -1,0 +1,11 @@
+{
+  "_ayuda": "1) Copia las fotos en photos/ (JPG, mejor vertical y con buena luz). 2) Edita nombres/roles aquí. 3) Ejecuta ./make_team.sh. Roles: tattoo_artist | piercer | apprentice | manager | reception | owner (o escribe un texto propio por idioma con {\"fr\":..,\"de\":..,\"es\":..,\"pt\":..,\"en\":..}). 'focus' = punto de encuadre de la foto (x% y%).",
+  "team": [
+    {"slug": "persona-1", "name": "Nombre Apellido", "role": "tattoo_artist", "focus": "50% 30%"},
+    {"slug": "persona-2", "name": "Nombre Apellido", "role": "tattoo_artist", "focus": "50% 30%"}
+  ],
+  "group": "equipo.jpg",
+  "works": [
+    {"file": "trabajo-1.jpg", "artist": "Nombre Apellido"}
+  ]
+}
