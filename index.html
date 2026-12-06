@@ -21,6 +21,12 @@
 <meta name="twitter:image" content="https://dream-ink-ashen.vercel.app/img/og.jpg">
 <link rel="preload" href="fonts/cormorant-garamond-latin-300-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"TattooParlor","name":"Dream Ink Valencia","url":"https://dream-ink-ashen.vercel.app/","image":"https://dream-ink-ashen.vercel.app/img/og.jpg","address":{"@type":"PostalAddress","addressLocality":"Valencia","addressCountry":"ES"},"geo":{"@type":"GeoCoordinates","latitude":39.47,"longitude":-0.38},"description":"Atelier de tatuaje con sedación médica, respaldado por Dream Ink Friburgo y más de 10 años de experiencia. Solo con invitación.","sameAs":["https://wa.me/41768022978"]},
+{"@type":"TattooParlor","name":"Dream Ink Friburgo","url":"https://dream-ink-ashen.vercel.app/","address":{"@type":"PostalAddress","streetAddress":"Avenue du Midi 11","postalCode":"1700","addressLocality":"Fribourg","addressCountry":"CH"},"geo":{"@type":"GeoCoordinates","latitude":46.80,"longitude":7.17},"description":"Atelier de tatuaje, sin sedación. Solo con invitación."}
+]}
+</script>
 <script>document.documentElement.classList.add('js')</script>
 <style>
 /* Fuentes alojadas en el dominio (SIL OFL): Cormorant Garamond + Jost */
@@ -50,9 +56,9 @@ html.nogl #gl{display:none}
 #gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
 /* fantasmas: los bustos aparecen dentro de la tinta, revelados por la luz del cursor */
 .ghost{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;mix-blend-mode:screen;opacity:var(--go,1);
-  -webkit-mask-image:radial-gradient(circle calc(30vmax) at var(--mx,50%) var(--my,45%),#000 0,rgba(0,0,0,.55) 45%,rgba(0,0,0,.13) 100%);
-  mask-image:radial-gradient(circle calc(30vmax) at var(--mx,50%) var(--my,45%),#000 0,rgba(0,0,0,.55) 45%,rgba(0,0,0,.13) 100%)}
-.ghost img{position:absolute;left:50%;top:50%;width:max(100vw,178vh);height:auto;aspect-ratio:1536/864;transform:translate(-50%,-50%);filter:sepia(.15) saturate(.85) contrast(1) brightness(.68);opacity:.9}
+  -webkit-mask-image:radial-gradient(circle calc(42vmax) at var(--mx,50%) var(--my,45%),#000 0,rgba(0,0,0,.78) 48%,rgba(0,0,0,.32) 100%);
+  mask-image:radial-gradient(circle calc(42vmax) at var(--mx,50%) var(--my,45%),#000 0,rgba(0,0,0,.78) 48%,rgba(0,0,0,.32) 100%)}
+.ghost img{position:absolute;left:50%;top:50%;width:max(100vw,178vh);height:auto;aspect-ratio:1536/864;transform:translate(-50%,-50%);filter:sepia(.12) saturate(1.05) contrast(1.18) brightness(.82);opacity:1}
 @media(max-aspect-ratio:1/1){.ghost img{width:178vh;transform:translate(calc(-50% - 13vh),-50%)}}
 .grade{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 40%,rgba(10,7,5,.55) 100%),linear-gradient(to top,rgba(10,7,5,.65),transparent 38%)}
 main{position:relative;z-index:2;max-width:1320px;margin:0 auto}
@@ -64,30 +70,39 @@ main{position:relative;z-index:2;max-width:1320px;margin:0 auto}
 .loc{display:grid;gap:5px}
 .loc b{font:500 13px var(--serif);letter-spacing:.36em;text-transform:uppercase;color:#c9ad74}
 .loc.r{justify-items:end;text-align:right}
+.loc a{color:inherit;text-decoration:none;transition:opacity .25s}
+.loc a:hover{opacity:.65;text-decoration:underline;text-underline-offset:3px}
 .mid{display:grid;justify-items:center;align-content:center;gap:24px;padding-block:18px}
 .logo-wrap{position:relative;perspective:900px;margin-bottom:26px;transform:rotateX(var(--ry,0deg)) rotateY(var(--rx,0deg));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .logo-wrap::before{content:"";position:absolute;inset:-18% -10%;background:radial-gradient(circle,rgba(241,226,189,.20),rgba(217,190,134,.05) 45%,transparent 68%);pointer-events:none}
-.logo{display:block;height:clamp(180px,42vh,420px);width:auto;filter:drop-shadow(0 0 26px rgba(241,226,189,.28));opacity:0;-webkit-box-reflect:below 4px linear-gradient(transparent 70%,rgba(255,255,255,.2));animation:emerge 3s cubic-bezier(.2,.7,.2,1) .5s forwards,breathe 8s ease-in-out 3.5s infinite alternate}
-.wm{margin:0;font-weight:500;font-size:clamp(20px,2.5vw,32px);letter-spacing:.56em;margin-right:-.56em;text-transform:uppercase;color:var(--gold2);white-space:nowrap}
+.logo{display:block;height:clamp(200px,46vh,460px);width:auto;filter:drop-shadow(0 0 34px rgba(241,226,189,.34));opacity:0;-webkit-box-reflect:below 4px linear-gradient(transparent 70%,rgba(255,255,255,.2));animation:emerge 3s cubic-bezier(.2,.7,.2,1) .5s forwards,breathe 7s ease-in-out 3.5s infinite alternate}
+.sheen{position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:screen;
+  -webkit-mask-image:url(img/logo.svg);mask-image:url(img/logo.svg);
+  -webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;
+  background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.85) 47%,#fffaf0 50%,rgba(255,255,255,.85) 53%,transparent 68%);
+  background-size:280% 280%;background-position:-70% -70%;
+  animation:sheen 6.5s ease-in-out 4.2s infinite}
+@keyframes sheen{0%,7%{opacity:0;background-position:-90% -90%}9%{opacity:.95}24%{opacity:.95;background-position:140% 140%}27%,100%{opacity:0;background-position:140% 140%}}
+.wm{margin:0;font-weight:600;font-size:clamp(22px,3vw,40px);letter-spacing:.58em;margin-right:-.58em;text-transform:uppercase;color:var(--gold2);white-space:nowrap}
 .wm span{display:inline-block;opacity:0;animation:puff 2.6s ease-out both;animation-delay:calc(1.6s + var(--k)*.22s)}
 .bot{display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
-.headline{margin:0;font-weight:300;font-style:italic;font-size:clamp(30px,4.6vw,68px);line-height:1.02;letter-spacing:-.012em;white-space:nowrap;opacity:0;animation:fade 2.4s ease-out 3.2s forwards}
-.headline em{font-style:normal;color:var(--gold)}
+.headline{margin:0;font-weight:300;font-style:italic;font-size:clamp(32px,5.6vw,86px);line-height:1;letter-spacing:-.016em;white-space:nowrap;opacity:0;animation:fade 2.4s ease-out 3.2s forwards}
+.headline em{font-style:normal;font-weight:500;color:var(--gold)}
 .cta-col{display:grid;gap:12px;justify-items:end;text-align:right;opacity:0;animation:fade 2.2s ease-out 3.8s forwards}
-.cta{background:none;border:0;padding:12px 0;display:flex;align-items:center;gap:18px;font-family:var(--sans);font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold2)}
-.cta i{display:block;width:46px;height:1px;background:var(--gold);transition:width .8s cubic-bezier(.2,.7,.2,1)}
-.cta:hover i,.cta:focus-visible i{width:96px}
+.cta{background:none;border:0;padding:12px 0;display:flex;align-items:center;gap:20px;font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.36em;text-transform:uppercase;color:var(--gold2)}
+.cta i{display:block;width:52px;height:2px;background:var(--gold);transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.cta:hover i,.cta:focus-visible i{width:108px}
 .cue{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:1px;height:46px;background:linear-gradient(to bottom,transparent,var(--gold));transform-origin:top;animation:cue 2.6s ease-in-out 5s infinite;opacity:0}
 @keyframes fade{to{opacity:1}}
 @keyframes emerge{0%{opacity:0;filter:blur(26px) drop-shadow(0 0 26px rgba(241,226,189,.4));transform:scale(.94)}100%{opacity:1;filter:blur(0) drop-shadow(0 0 26px rgba(241,226,189,.28));transform:none}}
-@keyframes breathe{from{filter:drop-shadow(0 0 14px rgba(241,226,189,.18))}to{filter:drop-shadow(0 0 34px rgba(241,226,189,.42))}}
+@keyframes breathe{from{filter:drop-shadow(0 0 16px rgba(241,226,189,.22))}to{filter:drop-shadow(0 0 46px rgba(241,226,189,.52))}}
 @keyframes puff{0%{opacity:0;transform:translateY(18px);filter:blur(12px)}100%{opacity:1;transform:none;filter:blur(0)}}
 @keyframes cue{0%{transform:scaleY(0);opacity:0}40%{opacity:1}100%{transform:scaleY(1);opacity:0}}
 
 /* ---------- capítulos ---------- */
-.ch{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(20px,4vw,72px);padding:clamp(84px,14vh,160px) 0;border-top:1px solid var(--line)}
+.ch{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(20px,4vw,72px);padding:clamp(84px,14vh,160px) 0;border-top:2px solid var(--line)}
 .lab{display:flex;gap:16px;align-items:baseline;align-self:start}
-.lab b{font:400 20px var(--serif);letter-spacing:.08em;color:var(--gold)}
+.lab b{font:400 clamp(32px,4.4vw,52px) var(--serif);letter-spacing:.04em;line-height:1;color:var(--gold)}
 .big{margin:0;font-weight:300;font-size:clamp(26px,3.7vw,54px);line-height:1.16;max-width:28ch;letter-spacing:-.005em}
 .big em{color:var(--gold);font-style:italic}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(36px,6vh,64px);padding-top:22px;border-top:1px solid var(--line)}
@@ -102,7 +117,8 @@ main{position:relative;z-index:2;max-width:1320px;margin:0 auto}
 .sedes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
 .sede h3{margin:0 0 6px;font-weight:300;font-size:clamp(34px,5vw,68px);line-height:1}
 .sede .sans{display:block;margin:12px 0 0}
-.sede p{margin:14px 0 0;color:var(--muted);max-width:30ch}
+.sede .way{display:inline-block;margin:10px 0 0;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;transition:color .3s,border-color .3s}
+.sede .way:hover{color:var(--gold2);border-color:var(--gold)}
 .fin{grid-template-columns:1fr;text-align:left}
 .huge{margin:0 0 clamp(28px,5vh,56px);font-weight:300;font-style:italic;font-size:clamp(46px,10vw,152px);line-height:.94;letter-spacing:-.02em}
 .huge em{font-style:normal;color:var(--gold)}
@@ -168,10 +184,17 @@ textarea{resize:none;min-height:84px}
   .sedes{grid-template-columns:1fr}
   .bot{flex-direction:column;align-items:flex-start;gap:22px}
   .cta-col{justify-items:start;text-align:left}
-  .logo{height:clamp(150px,30vh,300px)}
+  .logo{height:clamp(130px,24vh,260px)}
+  .logo-wrap{margin-bottom:16px}
+  .mid{gap:16px;padding-block:8px}
+  .wm{font-size:clamp(17px,4.6vw,22px)}
+  .headline{font-size:clamp(28px,8vw,40px)}
   .mrow{grid-template-columns:1fr}.mrow span{text-align:left}
   .top{grid-template-columns:1fr 1fr}.mt{display:none}
   .cue{display:none}
+  /* el busto-fantasma, sin cursor que lo revele, queda fijo y a pantalla completa: lo contenemos para que no ahogue el logo y el titular */
+  .ghost{-webkit-mask-image:radial-gradient(circle 30vmax at var(--mx,50%) var(--my,38%),#000 0,rgba(0,0,0,.55) 42%,rgba(0,0,0,.08) 100%);mask-image:radial-gradient(circle 30vmax at var(--mx,50%) var(--my,38%),#000 0,rgba(0,0,0,.55) 42%,rgba(0,0,0,.08) 100%)}
+  .ghost img{filter:sepia(.12) saturate(.9) contrast(1.02) brightness(.62)}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -189,9 +212,9 @@ textarea{resize:none;min-height:84px}
   <h1 class="sr">Dream Ink. Atelier de tatuaje bajo sedación en Valencia y Friburgo. Solo con invitación.</h1>
 
   <section class="cover" id="cover">
-    <div class="top"><span class="sans loc"><b>Valencia</b>39°28′ N · 0°23′ W</span><span class="sans mt">Acceso por invitación</span><span class="sans loc r"><b>Friburgo</b>46°48′ N · 7°10′ E</span></div>
+    <div class="top"><span class="sans loc"><b>Valencia</b><a href="https://www.google.com/maps?q=39.47,-0.38" target="_blank" rel="noopener">39°28′ N · 0°23′ W</a></span><span class="sans mt">Acceso por invitación</span><span class="sans loc r"><a href="https://budatattoo.ch/" target="_blank" rel="noopener"><b>Friburgo</b></a><a href="https://www.google.com/maps/search/?api=1&query=Avenue+du+Midi+11,+1700+Fribourg,+Suiza" target="_blank" rel="noopener">46°48′ N · 7°10′ E</a></span></div>
     <div class="mid">
-      <div class="logo-wrap"><img class="logo" id="logo" src="img/logo.svg" alt="" width="700" height="970"></div>
+      <div class="logo-wrap"><img class="logo" id="logo" src="img/logo.svg" alt="" width="700" height="970"><div class="sheen" aria-hidden="true"></div></div>
       <p class="wm" aria-label="Dream Ink"><span style="--k:0">D</span><span style="--k:1">R</span><span style="--k:2">E</span><span style="--k:3">A</span><span style="--k:4">M</span><span style="--k:5;width:.4em"></span><span style="--k:6">I</span><span style="--k:7">N</span><span style="--k:8">K</span></p>
     </div>
     <div class="bot">
@@ -212,10 +235,10 @@ textarea{resize:none;min-height:84px}
   <section class="ch rv" id="c2">
     <div class="lab"><b>II</b><span class="sans">El santuario</span></div>
     <div>
-      <p class="big">La sedación solo se realiza en <em>Valencia</em>, como acto médico a cargo de personal clínico autorizado, independiente del estudio.</p>
+      <p class="big">La sedación es un servicio de <em>Dream Ink</em>: nuestro estudio en Friburgo lo avala con más de 10 años de experiencia. Se realiza solo en Valencia, como acto médico a cargo de personal clínico autorizado.</p>
       <div class="facts">
         <p><small>Antes de nada</small>Valoración de salud previa</p>
-        <p><small>Quién la administra</small>Personal clínico independiente</p>
+        <p><small>Quién la administra</small>Personal clínico autorizado</p>
         <p><small>Dónde</small>Solo en Valencia</p>
       </div>
     </div>
@@ -224,17 +247,19 @@ textarea{resize:none;min-height:84px}
   <section class="ch rv" id="c3">
     <div class="lab"><b>III</b><span class="sans">Los maestros</span></div>
     <div>
-      <button class="mrow" data-open data-master="Nacho Romeu"><strong>Nacho Romeu</strong><span>Retrato · Valencia y Friburgo</span></button>
+      <button class="mrow" data-open data-master="Nacho Romeu"><strong>Nacho Romeu</strong><span>Retrato</span></button>
       <button class="mrow" data-open data-master="Oscar Capelas"><strong>Oscar Capelas</strong><span>Realismo · más de 15 años · bellas artes</span></button>
-      <button class="mrow" data-open data-master="Vicente Cremades"><strong>Vicente Cremades</strong><span>Realismo, black &amp; grey y anime · Valencia</span></button>
+      <button class="mrow" data-open data-master="Vicente Cremades"><strong>Vicente Cremades</strong><span>Realismo, black &amp; grey y anime</span></button>
+      <button class="mrow" data-open data-master="Lucas Villar"><strong>Lucas Villar</strong><span>Retrato y color · fauna y pop art</span></button>
+      <button class="mrow" data-open data-master="Davinia Do Santo"><strong>Davinia Do Santo</strong><span>Color y neotradicional</span></button>
     </div>
   </section>
 
   <section class="ch rv" id="c4">
     <div class="lab"><b>IV</b><span class="sans">Dos sedes</span></div>
     <div class="sedes">
-      <div class="sede"><h3>Valencia</h3><span class="sans">39°28′ N · 0°23′ W</span><p>Sedación médica y atelier.</p></div>
-      <div class="sede"><h3>Friburgo</h3><span class="sans">46°48′ N · 7°10′ E</span><p>Atelier, sin sedación. Avenue du Midi 11, 1700.</p></div>
+      <div class="sede"><h3>Valencia</h3><span class="sans">39°28′ N · 0°23′ W</span><a class="sans way" href="https://www.google.com/maps?q=39.47,-0.38" target="_blank" rel="noopener">Cómo llegar</a></div>
+      <div class="sede"><h3>Friburgo</h3><span class="sans">46°48′ N · 7°10′ E</span><a class="sans way" href="https://www.google.com/maps/search/?api=1&query=Avenue+du+Midi+11,+1700+Fribourg,+Suiza" target="_blank" rel="noopener">Cómo llegar</a></div>
     </div>
   </section>
 
@@ -247,7 +272,8 @@ textarea{resize:none;min-height:84px}
 
   <footer>
     <span class="sans">Dream Ink · Atelier de tatuaje · MMXXVI</span>
-    <p>Solo con invitación y cita previa. La sedación solo se realiza en Valencia, como acto médico a cargo de personal clínico autorizado, independiente del estudio de tatuaje. No guardamos tus datos: tu solicitud solo se envía si tú la envías por WhatsApp.</p>
+    <p class="flinks" style="display:flex;gap:22px;flex-wrap:wrap"><a href="proceso.html" style="font:300 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);text-decoration:none">El proceso</a><a href="maestros.html" style="font:300 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);text-decoration:none">Los maestros</a><a href="legal.html" style="font:300 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);text-decoration:none">Aviso legal y privacidad</a></p>
+    <p>Solo con invitación y cita previa. La sedación es un servicio de Dream Ink, respaldado por más de 10 años de experiencia de nuestro estudio en Friburgo; se realiza solo en Valencia, como acto médico a cargo de personal clínico autorizado. No guardamos tus datos: tu solicitud solo se envía si tú la envías por WhatsApp.</p>
   </footer>
 </main>
 
@@ -266,10 +292,13 @@ textarea{resize:none;min-height:84px}
     <div class="st"><p class="q">Elige a quien dará forma a tu piel</p><div class="picks">
       <button class="pick" data-m="Nacho Romeu"><strong>Nacho Romeu</strong><span>Retrato</span></button>
       <button class="pick" data-m="Oscar Capelas"><strong>Oscar Capelas</strong><span>Realismo · bellas artes</span></button>
-      <button class="pick" data-m="Vicente Cremades"><strong>Vicente Cremades</strong><span>Realismo, black &amp; grey y anime</span></button></div></div>
+      <button class="pick" data-m="Vicente Cremades"><strong>Vicente Cremades</strong><span>Realismo, black &amp; grey y anime</span></button>
+      <button class="pick" data-m="Lucas Villar"><strong>Lucas Villar</strong><span>Retrato y color, fauna</span></button>
+      <button class="pick" data-m="Davinia Do Santo"><strong>Davinia Do Santo</strong><span>Color y neotradicional</span></button>
+      <button class="pick" data-m="Aún no lo sé"><strong>Aún no lo sé</strong><span>Os pido consejo</span></button></div></div>
     <div class="st"><p class="q">¿Qué quieres llevar contigo?</p><textarea id="i" aria-label="Tu idea"></textarea><p class="hint">Un símbolo, una historia, una zona del cuerpo. Puede ser vago.</p><button class="next" data-next="4"><span>Continuar</span><i></i></button></div>
-    <div class="st"><p class="say">Te acompañaremos del primer boceto al despertar.</p><p class="hint" id="hSed">La sedación se realiza en Valencia y es un acto médico a cargo de personal clínico autorizado, independiente del estudio. Antes de nada, una valoración de salud.</p><button class="next" data-next="5"><span>Solicitar invitación</span><i></i></button></div>
-    <div class="st"><p class="q" id="fin">Tu invitación ha sido preparada.</p><p class="say">Un último gesto: envíala por WhatsApp.</p><p class="hint">Se abrirá WhatsApp con tu mensaje ya escrito. La solicitud no llega hasta que pulses enviar allí.</p><a class="wa" id="waSend" href="https://wa.me/41768022978" target="_blank" rel="noopener">Enviar por WhatsApp</a><p class="hint">+41 76 802 29 78 · Friburgo, Avenue du Midi 11, 1700</p></div>
+    <div class="st"><p class="say">Te acompañaremos del primer boceto al despertar.</p><p class="hint" id="hSed">La sedación se realiza en Valencia y es un acto médico a cargo de personal clínico autorizado. Antes de nada, una valoración de salud.</p><button class="next" data-next="5"><span>Solicitar invitación</span><i></i></button></div>
+    <div class="st"><p class="q" id="fin">Tu invitación ha sido preparada.</p><p class="say">Un último gesto: envíala por WhatsApp.</p><p class="hint">Se abrirá WhatsApp con tu mensaje ya escrito. La solicitud no llega hasta que pulses enviar allí.</p><a class="wa" id="waSend" href="https://wa.me/41768022978" target="_blank" rel="noopener">Enviar por WhatsApp</a><p class="hint" id="waHint">+41 76 802 29 78 · Dream Ink Friburgo</p></div>
   </div>
 </section>
 
@@ -359,7 +388,7 @@ textarea{resize:none;min-height:84px}
     cur=i;steps.forEach(function(s,k){s.classList.toggle('on',k===i);});
     bar.style.width=(i/(steps.length-1)*100)+'%';
     $('back').style.visibility=(i>0&&i<6)?'visible':'hidden';
-    if(i===5){$('hSed').textContent=(data.sede==='Friburgo')?'En Friburgo trabajamos sin sedación: la sedación médica solo se realiza en Valencia, a cargo de personal clínico autorizado e independiente del estudio. Si cambias de idea, lo hablamos.':'La sedación se realiza en Valencia y es un acto médico a cargo de personal clínico autorizado, independiente del estudio. Antes de nada, una valoración de salud.';}
+    if(i===5){$('hSed').textContent=(data.sede==='Friburgo')?'En Friburgo trabajamos sin sedación: la sedación médica solo se realiza en Valencia, a cargo de personal clínico autorizado. Si cambias de idea, lo hablamos.':'La sedación se realiza en Valencia y es un acto médico a cargo de personal clínico autorizado. Antes de nada, una valoración de salud.';}
     steps[i].querySelectorAll('.pick').forEach(function(b){var v=b.getAttribute('data-m');if(v)b.setAttribute('aria-pressed',String(v===data.master));});
     var f=steps[i].querySelector('input,textarea');if(f)setTimeout(function(){try{f.focus({preventScroll:true});}catch(e){}},700);
   }
@@ -382,11 +411,23 @@ textarea{resize:none;min-height:84px}
 
   var dream=$('dream'),ring=$('ring'),dtxt=$('dtxt'),timers=[];
   function say(t,cls){dtxt.textContent=t;ring.className='ring'+(cls?' '+cls:'');}
+  // Número de WhatsApp de cada maestro. Pendiente: Nacho Romeu, Oscar Capelas, Vicente Cremades, Lucas Villar.
+  // En cuanto tengamos esos números, se añaden aquí con el mismo formato (código de país sin '+', sin espacios).
+  var MASTERS_WA={'Davinia Do Santo':{num:'34674695509',disp:'+34 674 69 55 09'}};
+  var WA_FRIBURGO={num:'41768022978',disp:'+41 76 802 29 78'},WA_VALENCIA=null; // Valencia: pendiente de alta
+  function destWa(){
+    if(data.master&&MASTERS_WA[data.master])return{num:MASTERS_WA[data.master].num,disp:MASTERS_WA[data.master].disp,label:data.master};
+    if(data.sede==='Valencia'&&WA_VALENCIA)return{num:WA_VALENCIA.num,disp:WA_VALENCIA.disp,label:'Dream Ink Valencia'};
+    return{num:WA_FRIBURGO.num,disp:WA_FRIBURGO.disp,label:'Dream Ink Friburgo'};
+  }
   function endDream(){
     timers.forEach(clearTimeout);timers=[];dream.classList.remove('on');dream.setAttribute('aria-hidden','true');ring.className='ring';dtxt.textContent='';
     $('fin').textContent='Tu invitación ha sido preparada'+(data.n?', '+data.n:'')+'.';
     var msg='Hola, quisiera solicitar una invitación a Dream Ink.\n\nNombre: '+(data.n||'')+'\nContacto: '+(data.c||'')+'\nSede: '+(data.sede||'Sin preferencia')+'\nMaestro: '+(data.master||'Sin preferencia')+(data.i?'\nIdea: '+data.i.slice(0,600):'');
-    $('waSend').href='https://wa.me/41768022978?text='+encodeURIComponent(msg);show(6);
+    var dest=destWa();
+    $('waSend').href='https://wa.me/'+dest.num+'?text='+encodeURIComponent(msg);
+    $('waHint').textContent=dest.disp+' · '+dest.label;
+    show(6);
   }
   function startDream(){
     dream.classList.add('on');dream.setAttribute('aria-hidden','false');
