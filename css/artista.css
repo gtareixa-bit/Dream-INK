@@ -46,3 +46,7 @@ h2{font:400 clamp(34px,4.6vw,64px)/1 var(--disp);text-transform:uppercase;margin
 footer{border-top:1px solid var(--line);padding:40px 0 60px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 @media (max-width:820px){.hero,.two{grid-template-columns:1fr}.hero figcaption{position:static;margin-top:10px}.studio{grid-template-columns:1fr 1fr}.studio img:last-child{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+.otros{border-top:1px solid var(--line);padding:56px 0;display:grid;gap:14px}
+.otros p{margin:0;font:400 clamp(26px,3.4vw,44px)/1.25 var(--disp);text-transform:uppercase;color:var(--muted)}
+.otros a{text-decoration:none;color:var(--ink);transition:color .3s}
+.otros a:hover,.otros a:focus-visible{color:var(--muted)}

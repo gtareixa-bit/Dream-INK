@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /prototipos/
+Disallow: /budatattoo/
+
+Sitemap: https://dream-ink-ashen.vercel.app/sitemap.xml
