@@ -1,5 +1,5 @@
 # Informe de trabajo — Dream Ink
-Fuente: historial git del repo `Dream-INK` (11 commits, 2 fechas). Horas = **estimación** a validar; tarifa = pendiente.
+Fuente: historial git del repo `Dream-INK` (11 commits, 2 fechas). Horas = **estimación** a validar; tarifa junior 35 €/h.
 
 ## 1. Desglose por fecha
 
