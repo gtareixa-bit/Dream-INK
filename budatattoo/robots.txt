@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /checkout
+Disallow: /*/checkout
+
+Sitemap: https://budatattoo.ch/sitemap.xml
