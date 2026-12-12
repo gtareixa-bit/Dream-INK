@@ -118,4 +118,21 @@ footer .flinks a:hover{color:var(--gold2)}
   .ch{grid-template-columns:1fr;gap:18px}
   .step{grid-template-columns:1fr;gap:8px}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1!important;clip-path:none!important;transform:none!important}}
+
+/* transición entre páginas (View Transitions API; sin soporte = navegación normal, sin JS) */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .5s cubic-bezier(.2,.7,.2,1) both}
+::view-transition-new(root){animation:vt-in .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes vt-out{to{opacity:0;transform:scale(.985)}}
+@keyframes vt-in{from{opacity:0;transform:scale(1.015)}}
+
+/* revelado de entrada en la ficha de cada maestro */
+.reveal{opacity:0;animation:reveal-up .9s cubic-bezier(.2,.7,.2,1) both}
+.reveal.d1{animation-delay:.08s}
+.reveal.d2{animation-delay:.2s}
+.reveal.d3{animation-delay:.32s}
+.reveal.d4{animation-delay:.44s}
+@keyframes reveal-up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.mhero.reveal{animation-name:reveal-clip}
+@keyframes reveal-clip{from{opacity:1;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0 0 0% 0)}}
