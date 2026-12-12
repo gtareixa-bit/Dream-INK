@@ -202,6 +202,12 @@ textarea{resize:none;min-height:84px}
   .ghost{opacity:1}
   html.js .rv{opacity:1;transform:none}
 }
+/* transición entre páginas (View Transitions API; misma firma que css/pages.css) */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .5s cubic-bezier(.2,.7,.2,1) both}
+::view-transition-new(root){animation:vt-in .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes vt-out{to{opacity:0;transform:scale(.985)}}
+@keyframes vt-in{from{opacity:0;transform:scale(1.015)}}
 </style>
 
 <canvas id="gl" aria-hidden="true"></canvas>
