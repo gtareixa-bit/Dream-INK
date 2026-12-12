@@ -48,6 +48,44 @@
     </div>
   </section>
 
+  <section class="ch">
+    <div class="lab"><b>IV</b><span class="sans">Trabajos</span></div>
+    <div>
+      <div class="mgal-head reveal"><b>Portfolio</b><span class="sans role">Una selección de piezas de Lucas</span></div>
+      <div class="mgal reveal d1">
+        <a href="../img/portfolio/lucas-villar/lucas-01.jpg" data-lbx><img src="../img/portfolio/lucas-villar/lucas-01.jpg" alt="Retrato biomecanico en blanco y negro, trabajo de Lucas Villar" loading="lazy"></a>
+        <a href="../img/portfolio/lucas-villar/lucas-02.jpg" data-lbx><img src="../img/portfolio/lucas-villar/lucas-02.jpg" alt="Retrato de guerrera en color, trabajo de Lucas Villar" loading="lazy"></a>
+        <a href="../img/portfolio/lucas-villar/lucas-03.jpg" data-lbx><img src="../img/portfolio/lucas-villar/lucas-03.jpg" alt="Retrato con corona de neon, trabajo de Lucas Villar" loading="lazy"></a>
+        <a href="../img/portfolio/lucas-villar/lucas-04.jpg" data-lbx><img src="../img/portfolio/lucas-villar/lucas-04.jpg" alt="Retrato de accion en mano, trabajo de Lucas Villar" loading="lazy"></a>
+        <a href="../img/portfolio/lucas-villar/lucas-05.jpg" data-lbx><img src="../img/portfolio/lucas-villar/lucas-05.jpg" alt="Retrato de mascota en blanco y negro, trabajo de Lucas Villar" loading="lazy"></a>
+        <a href="../img/portfolio/lucas-villar/lucas-06.jpg" data-lbx><img src="../img/portfolio/lucas-villar/lucas-06.jpg" alt="Retrato de primate hiperrealista, trabajo de Lucas Villar" loading="lazy"></a>
+        <a href="../img/portfolio/lucas-villar/lucas-07.jpg" data-lbx><img src="../img/portfolio/lucas-villar/lucas-07.jpg" alt="Cachorro de leon con mariposa, trabajo de Lucas Villar" loading="lazy"></a>
+        <a href="../img/portfolio/lucas-villar/lucas-08.jpg" data-lbx><img src="../img/portfolio/lucas-villar/lucas-08.jpg" alt="Retrato de DJ con auriculares, trabajo de Lucas Villar" loading="lazy"></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="lbx" id="lbx"><button class="lbx-x" aria-label="Cerrar">&times;</button><img alt=""></div>
+  <script>
+  (function(){
+    var lbx=document.getElementById('lbx');
+    if(!lbx)return;
+    var img=lbx.querySelector('img');
+    document.querySelectorAll('[data-lbx]').forEach(function(a){
+      a.addEventListener('click',function(e){
+        e.preventDefault();
+        img.src=a.getAttribute('href');
+        img.alt=a.querySelector('img').alt;
+        lbx.classList.add('open');
+      });
+    });
+    lbx.addEventListener('click',function(e){ if(e.target!==img) close(); });
+    lbx.querySelector('.lbx-x').addEventListener('click',close);
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape')close(); });
+    function close(){ lbx.classList.remove('open'); img.src=''; }
+  })();
+  </script>
+
   <footer>
     <span class="sans">Dream Ink · Atelier de tatuaje · MMXXVI</span>
     <div class="flinks"><a href="../index.html">Portada</a><a href="../maestros.html">Los maestros</a><a href="../proceso.html">El proceso</a><a href="../legal.html">Aviso legal y privacidad</a></div>
