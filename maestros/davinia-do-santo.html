@@ -48,6 +48,41 @@
     </div>
   </section>
 
+  <section class="ch">
+    <div class="lab"><b>IV</b><span class="sans">Trabajos</span></div>
+    <div>
+      <div class="mgal-head reveal"><b>Portfolio</b><span class="sans role">Una selección de piezas de Davinia</span></div>
+      <div class="mgal reveal d1">
+        <a href="../img/portfolio/davinia-do-santo/davinia-01.jpg" data-lbx><img src="../img/portfolio/davinia-do-santo/davinia-01.jpg" alt="Tatuaje de color y neotradicional, trabajo de Davinia Do Santo" loading="lazy"></a>
+        <a href="../img/portfolio/davinia-do-santo/davinia-02.jpg" data-lbx><img src="../img/portfolio/davinia-do-santo/davinia-02.jpg" alt="Tatuaje de color y neotradicional, trabajo de Davinia Do Santo" loading="lazy"></a>
+        <a href="../img/portfolio/davinia-do-santo/davinia-03.jpg" data-lbx><img src="../img/portfolio/davinia-do-santo/davinia-03.jpg" alt="Tatuaje de color y neotradicional, trabajo de Davinia Do Santo" loading="lazy"></a>
+        <a href="../img/portfolio/davinia-do-santo/davinia-04.jpg" data-lbx><img src="../img/portfolio/davinia-do-santo/davinia-04.jpg" alt="Tatuaje de color y neotradicional, trabajo de Davinia Do Santo" loading="lazy"></a>
+        <a href="../img/portfolio/davinia-do-santo/davinia-05.jpg" data-lbx><img src="../img/portfolio/davinia-do-santo/davinia-05.jpg" alt="Tatuaje de color y neotradicional, trabajo de Davinia Do Santo" loading="lazy"></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="lbx" id="lbx"><button class="lbx-x" aria-label="Cerrar">&times;</button><img alt=""></div>
+  <script>
+  (function(){
+    var lbx=document.getElementById('lbx');
+    if(!lbx)return;
+    var img=lbx.querySelector('img');
+    document.querySelectorAll('[data-lbx]').forEach(function(a){
+      a.addEventListener('click',function(e){
+        e.preventDefault();
+        img.src=a.getAttribute('href');
+        img.alt=a.querySelector('img').alt;
+        lbx.classList.add('open');
+      });
+    });
+    lbx.addEventListener('click',function(e){ if(e.target!==img) close(); });
+    lbx.querySelector('.lbx-x').addEventListener('click',close);
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape')close(); });
+    function close(){ lbx.classList.remove('open'); img.src=''; }
+  })();
+  </script>
+
   <footer>
     <span class="sans">Dream Ink · Atelier de tatuaje · MMXXVI</span>
     <div class="flinks"><a href="../index.html">Portada</a><a href="../maestros.html">Los maestros</a><a href="../proceso.html">El proceso</a><a href="../legal.html">Aviso legal y privacidad</a></div>

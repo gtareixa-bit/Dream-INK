@@ -136,3 +136,19 @@ footer .flinks a:hover{color:var(--gold2)}
 @keyframes reveal-up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 .mhero.reveal{animation-name:reveal-clip}
 @keyframes reveal-clip{from{opacity:1;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0 0 0% 0)}}
+
+/* galería de trabajos en la ficha de cada maestro */
+.mgal-head{display:flex;align-items:baseline;gap:16px;margin-bottom:28px}
+.mgal-head b{font:400 20px var(--serif);letter-spacing:.08em;color:var(--gold)}
+.mgal{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,20px)}
+.mgal a{display:block;position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:2px}
+.mgal img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.05);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.mgal a:hover img,.mgal a:focus-visible img{transform:scale(1.045)}
+@media(max-width:720px){.mgal{grid-template-columns:repeat(2,1fr)}}
+
+/* lightbox de la galería (sin dependencias, click para ampliar) */
+.lbx{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(10,8,6,.92);padding:28px}
+.lbx.open{display:flex}
+.lbx img{max-width:min(92vw,1100px);max-height:88vh;width:auto;height:auto;object-fit:contain;border-radius:2px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lbx-x{position:absolute;top:22px;right:28px;background:none;border:0;color:var(--gold2);font-size:28px;line-height:1;cursor:pointer;font-family:var(--serif)}
+.lbx-x:hover{color:var(--gold)}
