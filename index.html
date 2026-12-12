@@ -395,6 +395,7 @@ textarea{resize:none;min-height:84px}
   function openInv(master){if(master)data.master=master;isOpen=true;inv.classList.add('on');inv.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';show(0);}
   function closeInv(){isOpen=false;inv.classList.remove('on');inv.setAttribute('aria-hidden','true');document.body.style.overflow='';}
   document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){openInv(b.getAttribute('data-master'));});});
+  (function(){var m=new URLSearchParams(location.search).get('maestro');if(m)openInv(m);})();
   $('close').addEventListener('click',closeInv);
   $('back').addEventListener('click',function(){if(cur>0)show(cur-1);});
   function need(id,hid,msg){var v=$(id).value.trim(),h=$(hid);if(!v){h.textContent=msg;h.classList.add('err');$(id).focus();return null;}h.classList.remove('err');return v;}
